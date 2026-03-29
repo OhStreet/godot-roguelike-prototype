@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc6ifwdm6asns"]
+
+[ext_resource type="Texture2D" uid="uid://dnupvhbmbjt27" path="res://assets/Player Placeholder-1.png.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bsckbj8dj6j1w" path="res://Player.cs" id="1_onrkg"]
+
+[node name="Player" type="Node2D" groups=["Players"]]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4flbx")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://tar1txt8uitg"]
+
+[ext_resource type="Script" uid="uid://depu4c8cci6tt" path="res://Enemy.cs" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://diap0fir65ho1" path="res://assets/Enemy-Placeholder.png" id="1_7k104"]
+
+[node name="Enemy" type="Node2D" groups=["Enemies"]]
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7k104")
