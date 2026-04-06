@@ -15,6 +15,17 @@ run/main_scene="uid://bw15c0gn7hsub"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+RunState="*res://RunState.cs"
+
+[display]
+
+window/size/viewport_width=1664
+window/size/viewport_height=1152
+window/stretch/mode="viewport"
+window/stretch/aspect="keep_width"
+
 [dotnet]
 
 project/assembly_name="RoguelikeProject"

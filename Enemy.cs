@@ -1,20 +1,59 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Numerics;
 
 public partial class Enemy : Node2D
 {
 	[Export] public Start Map;
 	[Export] public Vector2I GridPosition = new Vector2I(8, 8);
 	[Export] public int TileSize = 64;
+	[Export] public int Health = 3;
 
 	public override void _Ready()
 	{
 		SnapToGrid();
 	}
 
+	private static readonly Vector2I[] Directions = new Vector2I[]
+	{
+		Vector2I.Left,
+		Vector2I.Right,
+		Vector2I.Up,
+		Vector2I.Down
+	};
+
+	private List<Vector2I> GetAdjacentCells(Vector2I currentPos)
+	{
+		var neighbors = new List<Vector2I>();
+		foreach (var dir in Directions)
+		{
+			neighbors.Add(currentPos + dir);
+		}
+		return neighbors;
+	}
+
+	public void TakeDamage(int damage)
+	{
+		if (Health <= 0)
+			return;
+
+		Health -= damage;
+
+		if (Health <= 0)
+		{
+			GD.Print("Enemy has been defeated!");
+			var runState = Map.GetRunState();
+			runState.EnemiesDefeated++;
+			QueueFree();
+		}
+	}
+
 	public void Act()
 	{
-		GD.Print($"Enemy Act() called. Current position: {GridPosition}");
+		if (Health <= 0 || IsQueuedForDeletion())
+			return;
+
 		if (Map == null)
 		{
 			GD.PrintErr("Map reference is not set on Enemy.");
@@ -24,20 +63,20 @@ public partial class Enemy : Node2D
 		Player player = Map.GetNode<Player>("Player");
 		Vector2I playerPos = player.GridPosition;
 
+		if (GetAdjacentCells(GridPosition).Contains(playerPos))
+		{
+			GD.Print("Enemy attacks the player!");
+			player.TakeDamage(1);
+			return;
+		}
+
 		Vector2I step = GetStepToward(playerPos);
 
 		if (step == Vector2I.Zero)
 			return;
 
 		Vector2I targetCell = GridPosition + step;
-		if (targetCell == playerPos)
-		{
-			GD.Print("Enemy attacks the player!");
-			// Here will be logic for damaging the player
-			return;
-		}
-
-		GD.Print($"Enemy at {GridPosition} moves toward player at {playerPos} with step {step}.");
+		
 		GridPosition = targetCell;
 		SnapToGrid();
 	}
@@ -90,9 +129,18 @@ public partial class Enemy : Node2D
 
 	private void SnapToGrid()
 	{
-		Position = new Vector2(
+		Position = new Godot.Vector2(
 			GridPosition.X * TileSize + TileSize / 2f,
 			GridPosition.Y * TileSize + TileSize / 2f
 		);
 	}
+
+	public override void _ExitTree()
+	{
+		if (Map != null)
+		{
+			Map.QueueDebugOverlayRefresh();
+		}
+	}
+
 }
