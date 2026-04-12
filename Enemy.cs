@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Threading.Tasks;
 
 public partial class Enemy : Node2D
 {
@@ -9,28 +10,11 @@ public partial class Enemy : Node2D
 	[Export] public Vector2I GridPosition = new Vector2I(8, 8);
 	[Export] public int TileSize = 64;
 	[Export] public int Health = 3;
+	[Export] public int Damage = 1;
 
 	public override void _Ready()
 	{
 		SnapToGrid();
-	}
-
-	private static readonly Vector2I[] Directions = new Vector2I[]
-	{
-		Vector2I.Left,
-		Vector2I.Right,
-		Vector2I.Up,
-		Vector2I.Down
-	};
-
-	private List<Vector2I> GetAdjacentCells(Vector2I currentPos)
-	{
-		var neighbors = new List<Vector2I>();
-		foreach (var dir in Directions)
-		{
-			neighbors.Add(currentPos + dir);
-		}
-		return neighbors;
 	}
 
 	public void TakeDamage(int damage)
@@ -42,43 +26,90 @@ public partial class Enemy : Node2D
 
 		if (Health <= 0)
 		{
-			GD.Print("Enemy has been defeated!");
 			var runState = Map.GetRunState();
+			var player = Map.GetPlayer();
+
 			runState.EnemiesDefeated++;
-			QueueFree();
+			RunEffects.OnEnemyKilled(player, runState, Map);
+			//QueueFree();
 		}
 	}
-
-	public void Act()
+	public async Task PlayDamageFlash()
 	{
-		if (Health <= 0 || IsQueuedForDeletion())
-			return;
+		var originalScale = Scale;
 
-		if (Map == null)
+		Scale = new Godot.Vector2(1.15f, 0.85f);
+		await ToSignal(GetTree().CreateTimer(0.06f), "timeout");
+
+		Scale = originalScale;
+	}
+	public async Task PlayDeathAnimation()
+	{
+		Tween tween = GetTree().CreateTween();
+		tween.TweenProperty(GetNode("Sprite2D"), "modulate", Colors.Red, 1.0f);
+		tween.TweenProperty(GetNode("Sprite2D"), "scale", Godot.Vector2.Zero, 1.0f);
+	}
+	public async Task PlayAttackLunge(Vector2I direction)
+	{
+		var tween = CreateTween();
+
+		Godot.Vector2 originalPosition = Position;
+		Godot.Vector2 targetPosition = originalPosition
+			+ new Godot.Vector2(direction.X, direction.Y) * (TileSize / 5f);
+
+		tween.TweenProperty(this, "position", targetPosition, 0.05f)
+			.SetTrans(Tween.TransitionType.Sine)
+			.SetEase(Tween.EaseType.Out);
+
+		tween.TweenProperty(this, "position", originalPosition, 0.05f)
+			.SetTrans(Tween.TransitionType.Sine)
+			.SetEase(Tween.EaseType.In);
+
+		await ToSignal(tween, Tween.SignalName.Finished);
+	}
+	public CombatAction BuildAction()
+	{
+		var player = Map.GetPlayer();
+
+		Vector2I delta = player.GridPosition - GridPosition;
+
+		if (Mathf.Abs(delta.X) + Mathf.Abs(delta.Y) == 1)
 		{
-			GD.PrintErr("Map reference is not set on Enemy.");
-			return;
+			Vector2I direction = new Vector2I(
+				Mathf.Clamp(delta.X, -1, 1),
+				Mathf.Clamp(delta.Y, -1, 1)
+			);
+
+			return new CombatAction
+			{
+				Type = CombatActionType.Attack,
+				Actor = this,
+				Direction = direction,
+				TargetCell = player.GridPosition,
+				TargetPlayer = player,
+				Damage = Damage
+			};
 		}
 
-		Player player = Map.GetNode<Player>("Player");
-		Vector2I playerPos = player.GridPosition;
-
-		if (GetAdjacentCells(GridPosition).Contains(playerPos))
-		{
-			GD.Print("Enemy attacks the player!");
-			player.TakeDamage(1);
-			return;
-		}
-
-		Vector2I step = GetStepToward(playerPos);
-
-		if (step == Vector2I.Zero)
-			return;
-
+		Vector2I step = GetStepToward(player.GridPosition);
 		Vector2I targetCell = GridPosition + step;
-		
-		GridPosition = targetCell;
-		SnapToGrid();
+
+		if (step != Vector2I.Zero && Map.IsTerrainWalkable(targetCell) && !Map.IsOccupied(targetCell))
+		{
+			return new CombatAction
+			{
+				Type = CombatActionType.Move,
+				Actor = this,
+				Direction = step,
+				TargetCell = targetCell
+			};
+		}
+
+		return new CombatAction
+		{
+			Type = CombatActionType.Skip,
+			Actor = this
+		};
 	}
 
 	private Vector2I GetStepToward(Vector2I target)
@@ -127,7 +158,7 @@ public partial class Enemy : Node2D
 		return Map.IsWalkable(targetCell);
 	}
 
-	private void SnapToGrid()
+	public void SnapToGrid()
 	{
 		Position = new Godot.Vector2(
 			GridPosition.X * TileSize + TileSize / 2f,
@@ -139,8 +170,14 @@ public partial class Enemy : Node2D
 	{
 		if (Map != null)
 		{
-			Map.QueueDebugOverlayRefresh();
+			Map.OnEnemyRemoved();
 		}
+	}
+
+	// Because this looks cleaner than just calling QueueFree()
+	public void FinalizeDeath()
+	{
+		QueueFree();
 	}
 
 }

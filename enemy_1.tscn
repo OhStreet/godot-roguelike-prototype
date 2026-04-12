@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bd855uhy8a1pf"]
+
+[ext_resource type="Script" uid="uid://depu4c8cci6tt" path="res://Enemy.cs" id="1_pjquw"]
+[ext_resource type="Texture2D" uid="uid://ctfneq511sf28" path="res://assets/enemy1.png" id="2_663o1"]
+
+[node name="Enemy1" type="Node2D"]
+script = ExtResource("1_pjquw")
+Health = 5
+Damage = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_663o1")

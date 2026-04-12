@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqu58110lebjk"]
+
+[ext_resource type="Script" uid="uid://depu4c8cci6tt" path="res://Enemy.cs" id="1_6xxrv"]
+[ext_resource type="Texture2D" uid="uid://b1v2a6jp50nck" path="res://assets/boss.png" id="2_skx2t"]
+
+[node name="Boss" type="Node2D"]
+script = ExtResource("1_6xxrv")
+Health = 20
+Damage = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_skx2t")

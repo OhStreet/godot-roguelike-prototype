@@ -1,6 +1,8 @@
 using Godot;
 using System;
 using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
 
 public partial class Player : Node2D
 {
@@ -8,7 +10,10 @@ public partial class Player : Node2D
 	[Export] public Vector2I GridPosition = new Vector2I(1, 1);
 	[Export] public int TileSize = 64;
 	[Export] public int Health = 5;
+	[Export] public int MaxHealth = 5;
 	[Export] public int Damage = 1;
+
+	public bool NextAttackBuffed = false;
 
 	public override void _Ready()
 	{
@@ -16,26 +21,26 @@ public partial class Player : Node2D
 	}
 
 	// INPUT HANDLING
-	public override void _UnhandledInput(InputEvent @event)
+	public override async void _UnhandledInput(InputEvent @event)
 	{
-		Vector2I direction = Vector2I.Zero;
+		if (!Map.CanPlayerAct())
+			return;
 
-		if (@event.IsActionPressed("SkipTurn"))
-		{
-			if (TrySkipTurn(@event))
-				return;
-		}
-		else if (@event.IsActionPressed("MoveLeft"))
-			direction = Vector2I.Left;
-		else if (@event.IsActionPressed("MoveRight"))
-			direction = Vector2I.Right;
-		else if (@event.IsActionPressed("MoveUp"))
-			direction = Vector2I.Up;
+		CombatAction action = null;
+
+		if (@event.IsActionPressed("MoveUp"))
+			action = BuildAction(Vector2I.Up);
 		else if (@event.IsActionPressed("MoveDown"))
-			direction = Vector2I.Down;
+			action = BuildAction(Vector2I.Down);
+		else if (@event.IsActionPressed("MoveLeft"))
+			action = BuildAction(Vector2I.Left);
+		else if (@event.IsActionPressed("MoveRight"))
+			action = BuildAction(Vector2I.Right);
+		else if (@event.IsActionPressed("SkipTurn"))
+			action = BuildSkipAction();
 
-		if (direction != Vector2I.Zero)
-			TryMove(direction);
+		if (action != null)
+			await Map.ExecutePlayerActionAsync(action);
 	}
 
 	// PLAYER ACTIONS
@@ -47,71 +52,56 @@ public partial class Player : Node2D
 		Health -= damage;
 		if (Health <= 0)
 		{
-			// Here you could add logic to restart the game or show a game over screen
-			GetTree().Quit();
+			GetTree().ChangeSceneToFile("res://GameOver.tscn");
 			return;
 		}
+
+		RunEffects.SyncPlayerStats(this, Map.GetRunState());
+		Map.UpdateDebugOverlay();
 	}
 
-	private bool TrySkipTurn(InputEvent @event)
+	public CombatAction BuildAction(Vector2I direction)
 	{
-		if (!@event.IsActionPressed("SkipTurn"))
-			return false;
-
-		if (!Map.CanPlayerAct())
-		{
-			GD.Print("Cannot skip turn: waiting for enemy actions.");
-			return true;
-		}
-
-		GD.Print("Player skips their turn.");
-		Map.OnPlayerActed();
-		return true;
-	}
-
-	private void TryMove(Vector2I direction)
-	{
-		if (Map == null)
-		{
-			GD.PrintErr("Map reference is not set on Player.");
-			return;
-		}
-
-		if (!Map.CanPlayerAct())
-		{
-			GD.Print("Cannot move: waiting for enemy actions.");
-			return;
-		}
-
 		Vector2I targetCell = GridPosition + direction;
-		Enemy enemy = Map.GetEnemyAtCell(targetCell);
 
+		if (!Map.IsTerrainWalkable(targetCell))
+			return null;
+
+		Enemy enemy = Map.GetEnemyAtCell(targetCell);
 		if (enemy != null)
 		{
-			GD.Print("Player attacks the enemy!");
-
-			var runState = Map.GetRunState();
-			enemy.TakeDamage(Damage);
-			runState.TotalDamageDealt += Damage;
-
-			Map.SetLastAttackedEnemyDebug(enemy.Health);
-			Map.OnPlayerActed();
-			return;
-		}
-
-		if (Map.IsWalkable(targetCell))
-		{
-			GridPosition = targetCell;
-			SnapToGrid();
-
-			if (GridPosition == Map.ExitCell)
+			return new CombatAction
 			{
-				Map.OnPlayerReachedExit();
-				return;
-			}
-
-			Map.OnPlayerActed();
+				Type = CombatActionType.Attack,
+				Actor = this,
+				Direction = direction,
+				TargetCell = targetCell,
+				TargetEnemy = enemy,
+				Damage = RunEffects.GetEffectiveDamage(this, Map.GetRunState())
+			};
 		}
+
+		if (!Map.IsOccupied(targetCell))
+		{
+			return new CombatAction
+			{
+				Type = CombatActionType.Move,
+				Actor = this,
+				Direction = direction,
+				TargetCell = targetCell
+			};
+		}
+
+		return null;
+	}
+	
+	public CombatAction BuildSkipAction()
+	{
+		return new CombatAction
+		{
+			Type = CombatActionType.Skip,
+			Actor = this
+		};
 	}
 
 	public void SnapToGrid()
@@ -120,6 +110,34 @@ public partial class Player : Node2D
 			GridPosition.X * TileSize + TileSize / 2f,
 			GridPosition.Y * TileSize + TileSize / 2f
 		);
+	}
+
+	public async Task PlayAttackLunge(Vector2I direction)
+	{
+		var tween = CreateTween();
+
+		Godot.Vector2 originalPosition = Position;
+		Godot.Vector2 targetPosition = originalPosition
+			+ new Godot.Vector2(direction.X, direction.Y) * (TileSize / 4f);
+
+		tween.TweenProperty(this, "position", targetPosition, 0.06f)
+			.SetTrans(Tween.TransitionType.Sine)
+			.SetEase(Tween.EaseType.Out);
+
+		tween.TweenProperty(this, "position", originalPosition, 0.06f)
+			.SetTrans(Tween.TransitionType.Sine)
+			.SetEase(Tween.EaseType.In);
+
+		await ToSignal(tween, Tween.SignalName.Finished);
+	}
+	public async Task PlayHitReaction()
+	{
+		var originalScale = Scale;
+
+		Scale = new Godot.Vector2(0.85f, 1.15f);
+		await ToSignal(GetTree().CreateTimer(0.06f), "timeout");
+
+		Scale = originalScale;
 	}
 
 }

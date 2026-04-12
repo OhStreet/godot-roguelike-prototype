@@ -1,0 +1,258 @@
+[gd_scene load_steps=32 format=4 uid="uid://cias7wwd4im6t"]
+
+[ext_resource type="Script" uid="uid://c2ansh2aiicgv" path="res://Start.cs" id="1_r47ep"]
+[ext_resource type="Texture2D" uid="uid://jo0pglaykhdi" path="res://assets/floor 3.png" id="2_njnud"]
+[ext_resource type="Texture2D" uid="uid://bfni6xisstef6" path="res://assets/ground 1.png" id="3_0eeps"]
+[ext_resource type="Texture2D" uid="uid://cp871glrn55cl" path="res://assets/floor 1.png" id="4_32mjy"]
+[ext_resource type="Texture2D" uid="uid://boems67ahswdd" path="res://assets/ground 2.png" id="5_32mjy"]
+[ext_resource type="Texture2D" uid="uid://cophpfn3sx0kt" path="res://assets/wall 1.png" id="5_aourh"]
+[ext_resource type="Texture2D" uid="uid://dt1wekvvnjwp7" path="res://assets/Wall 1-1.png" id="6_uerkb"]
+[ext_resource type="PackedScene" uid="uid://bc6ifwdm6asns" path="res://player.tscn" id="7_u8lkr"]
+[ext_resource type="Texture2D" uid="uid://8p1d56h1qhc" path="res://assets/lava 2.png" id="8_aourh"]
+[ext_resource type="Theme" uid="uid://bk7wo5crmk817" path="res://Main.tres" id="9_g7770"]
+[ext_resource type="Texture2D" uid="uid://bxfveuwes2ca" path="res://assets/lava 1.png" id="9_uerkb"]
+[ext_resource type="StyleBox" uid="uid://g2bsejvapckq" path="res://Main_style_box.tres" id="10_ntk2j"]
+[ext_resource type="AudioStream" uid="uid://m5qafkoiw76t" path="res://sfx/player_attack_01.wav" id="11_dej8i"]
+[ext_resource type="AudioStream" uid="uid://ea87gyhmudnb" path="res://sfx/enemy_attack_01.wav" id="12_wfjmd"]
+[ext_resource type="AudioStream" uid="uid://bo4acy5nhwsb0" path="res://sfx/enemy_death_01.wav" id="13_2s00p"]
+[ext_resource type="AudioStream" uid="uid://jy7a0pd4isq6" path="res://sfx/floor_clear_01.wav" id="14_e2xnb"]
+[ext_resource type="AudioStream" uid="uid://ddkavm1ik4pwv" path="res://sfx/enemy_hit_01.wav" id="15_w1ddf"]
+[ext_resource type="AudioStream" uid="uid://b8of1e4xqfb8r" path="res://sfx/player_hit_01.wav" id="16_r57gt"]
+[ext_resource type="PackedScene" uid="uid://cqu58110lebjk" path="res://boss.tscn" id="19_u8lkr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y5hus"]
+texture = ExtResource("2_njnud")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mhwaj"]
+texture = ExtResource("3_0eeps")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ve1km"]
+texture = ExtResource("4_32mjy")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sldg3"]
+texture = ExtResource("5_32mjy")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_oiuna"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_y5hus")
+sources/1 = SubResource("TileSetAtlasSource_mhwaj")
+sources/2 = SubResource("TileSetAtlasSource_ve1km")
+sources/3 = SubResource("TileSetAtlasSource_sldg3")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4a3qj"]
+texture = ExtResource("5_aourh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3iev3"]
+texture = ExtResource("6_uerkb")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g7770"]
+texture = ExtResource("8_aourh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ntk2j"]
+texture = ExtResource("9_uerkb")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g38d0"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_4a3qj")
+sources/1 = SubResource("TileSetAtlasSource_3iev3")
+sources/2 = SubResource("TileSetAtlasSource_g7770")
+sources/3 = SubResource("TileSetAtlasSource_ntk2j")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p0nl4"]
+texture = ExtResource("3_0eeps")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_da165"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_p0nl4")
+
+[node name="StartRootNode" type="Node2D" node_paths=PackedStringArray("Floor", "Obstacles")]
+script = ExtResource("1_r47ep")
+Floor = NodePath("Floor")
+Obstacles = NodePath("Obstacles")
+PlayerSpawnCell = Vector2i(1, 1)
+ExitCell = Vector2i(16, 16)
+NextLevelPath = "res://start2.tscn"
+
+[node name="Floor" type="TileMapLayer" parent="."]
+position = Vector2(-6, 11)
+tile_map_data = PackedByteArray("AAABAAEAAwAAAAAAAAABAAIAAwAAAAAAAAABAAMAAwAAAAAAAAABAAQAAwAAAAAAAAABAAUAAwAAAAAAAAABAAYAAwAAAAAAAAABAAcAAwAAAAAAAAABAAgAAwAAAAAAAAABAAkAAwAAAAAAAAABAAoAAwAAAAAAAAABAAsAAwAAAAAAAAABAAwAAwAAAAAAAAABAA0AAwAAAAAAAAABAA4AAwAAAAAAAAABAA8AAwAAAAAAAAABABAAAwAAAAAAAAACAAEAAwAAAAAAAAACAAIAAwAAAAAAAAACAAMAAwAAAAAAAAACAAQAAwAAAAAAAAACAAUAAwAAAAAAAAACAAYAAwAAAAAAAAACAAcAAwAAAAAAAAACAAgAAwAAAAAAAAACAAkAAwAAAAAAAAACAAoAAwAAAAAAAAACAAsAAwAAAAAAAAACAAwAAwAAAAAAAAACAA0AAwAAAAAAAAACAA4AAwAAAAAAAAACAA8AAwAAAAAAAAACABAAAwAAAAAAAAADAAEAAwAAAAAAAAADAAIAAwAAAAAAAAADAAMAAwAAAAAAAAADAAQAAwAAAAAAAAADAAUAAwAAAAAAAAADAAYAAwAAAAAAAAADAAcAAwAAAAAAAAADAAgAAwAAAAAAAAADAAkAAwAAAAAAAAADAAoAAwAAAAAAAAADAAsAAwAAAAAAAAADAAwAAwAAAAAAAAADAA0AAwAAAAAAAAADAA4AAwAAAAAAAAADAA8AAwAAAAAAAAADABAAAwAAAAAAAAAEAAEAAwAAAAAAAAAEAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAAEAAQAAwAAAAAAAAAEAAUAAwAAAAAAAAAEAAYAAwAAAAAAAAAEAAcAAwAAAAAAAAAEAAgAAwAAAAAAAAAEAAkAAwAAAAAAAAAEAAoAAwAAAAAAAAAEAAsAAwAAAAAAAAAEAAwAAwAAAAAAAAAEAA0AAwAAAAAAAAAEAA4AAwAAAAAAAAAEAA8AAwAAAAAAAAAEABAAAwAAAAAAAAAFAAEAAwAAAAAAAAAFAAIAAwAAAAAAAAAFAAMAAwAAAAAAAAAFAAQAAwAAAAAAAAAFAAUAAwAAAAAAAAAFAAYAAwAAAAAAAAAFAAcAAwAAAAAAAAAFAAgAAwAAAAAAAAAFAAkAAwAAAAAAAAAFAAoAAwAAAAAAAAAFAAsAAwAAAAAAAAAFAAwAAwAAAAAAAAAFAA0AAwAAAAAAAAAFAA4AAwAAAAAAAAAFAA8AAwAAAAAAAAAFABAAAwAAAAAAAAAGAAEAAwAAAAAAAAAGAAIAAwAAAAAAAAAGAAMAAwAAAAAAAAAGAAQAAwAAAAAAAAAGAAUAAwAAAAAAAAAGAAYAAwAAAAAAAAAGAAcAAwAAAAAAAAAGAAgAAwAAAAAAAAAGAAkAAwAAAAAAAAAGAAoAAwAAAAAAAAAGAAsAAwAAAAAAAAAGAAwAAwAAAAAAAAAGAA0AAwAAAAAAAAAGAA4AAwAAAAAAAAAGAA8AAwAAAAAAAAAGABAAAwAAAAAAAAAHAAEAAwAAAAAAAAAHAAIAAwAAAAAAAAAHAAMAAwAAAAAAAAAHAAQAAwAAAAAAAAAHAAUAAwAAAAAAAAAHAAYAAwAAAAAAAAAHAAcAAwAAAAAAAAAHAAgAAwAAAAAAAAAHAAkAAwAAAAAAAAAHAAoAAwAAAAAAAAAHAAsAAwAAAAAAAAAHAAwAAwAAAAAAAAAHAA0AAwAAAAAAAAAHAA4AAwAAAAAAAAAHAA8AAwAAAAAAAAAHABAAAwAAAAAAAAAIAAEAAwAAAAAAAAAIAAIAAwAAAAAAAAAIAAMAAwAAAAAAAAAIAAQAAwAAAAAAAAAIAAUAAwAAAAAAAAAIAAYAAwAAAAAAAAAIAAcAAwAAAAAAAAAIAAgAAwAAAAAAAAAIAAkAAwAAAAAAAAAIAAoAAwAAAAAAAAAIAAsAAwAAAAAAAAAIAAwAAwAAAAAAAAAIAA0AAwAAAAAAAAAIAA4AAwAAAAAAAAAIAA8AAwAAAAAAAAAIABAAAwAAAAAAAAAJAAEAAwAAAAAAAAAJAAIAAwAAAAAAAAAJAAMAAwAAAAAAAAAJAAQAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAAYAAwAAAAAAAAAJAAcAAwAAAAAAAAAJAAgAAwAAAAAAAAAJAAkAAwAAAAAAAAAJAAoAAwAAAAAAAAAJAAsAAwAAAAAAAAAJAAwAAwAAAAAAAAAJAA0AAwAAAAAAAAAJAA4AAwAAAAAAAAAJAA8AAwAAAAAAAAAJABAAAwAAAAAAAAAKAAEAAwAAAAAAAAAKAAIAAwAAAAAAAAAKAAMAAwAAAAAAAAAKAAQAAwAAAAAAAAAKAAUAAwAAAAAAAAAKAAYAAwAAAAAAAAAKAAcAAwAAAAAAAAAKAAgAAwAAAAAAAAAKAAkAAwAAAAAAAAAKAAoAAwAAAAAAAAAKAAsAAwAAAAAAAAAKAAwAAwAAAAAAAAAKAA0AAwAAAAAAAAAKAA4AAwAAAAAAAAAKAA8AAwAAAAAAAAAKABAAAwAAAAAAAAALAAEAAwAAAAAAAAALAAIAAwAAAAAAAAALAAMAAwAAAAAAAAALAAQAAwAAAAAAAAALAAUAAwAAAAAAAAALAAYAAwAAAAAAAAALAAcAAwAAAAAAAAALAAgAAwAAAAAAAAALAAkAAwAAAAAAAAALAAoAAwAAAAAAAAALAAsAAwAAAAAAAAALAAwAAwAAAAAAAAALAA0AAwAAAAAAAAALAA4AAwAAAAAAAAALAA8AAwAAAAAAAAALABAAAwAAAAAAAAAMAAEAAwAAAAAAAAAMAAIAAwAAAAAAAAAMAAMAAwAAAAAAAAAMAAQAAwAAAAAAAAAMAAUAAwAAAAAAAAAMAAYAAwAAAAAAAAAMAAcAAwAAAAAAAAAMAAgAAwAAAAAAAAAMAAkAAwAAAAAAAAAMAAoAAwAAAAAAAAAMAAsAAwAAAAAAAAAMAAwAAwAAAAAAAAAMAA0AAwAAAAAAAAAMAA4AAwAAAAAAAAAMAA8AAwAAAAAAAAAMABAAAwAAAAAAAAANAAEAAwAAAAAAAAANAAIAAwAAAAAAAAANAAMAAwAAAAAAAAANAAQAAwAAAAAAAAANAAUAAwAAAAAAAAANAAYAAwAAAAAAAAANAAcAAwAAAAAAAAANAAgAAwAAAAAAAAANAAkAAwAAAAAAAAANAAoAAwAAAAAAAAANAAsAAwAAAAAAAAANAAwAAwAAAAAAAAANAA0AAwAAAAAAAAANAA4AAwAAAAAAAAANAA8AAwAAAAAAAAANABAAAwAAAAAAAAAOAAEAAwAAAAAAAAAOAAIAAwAAAAAAAAAOAAMAAwAAAAAAAAAOAAQAAwAAAAAAAAAOAAUAAwAAAAAAAAAOAAYAAwAAAAAAAAAOAAcAAwAAAAAAAAAOAAgAAwAAAAAAAAAOAAkAAwAAAAAAAAAOAAoAAwAAAAAAAAAOAAsAAwAAAAAAAAAOAAwAAwAAAAAAAAAOAA0AAwAAAAAAAAAOAA4AAwAAAAAAAAAOAA8AAwAAAAAAAAAOABAAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAkAAwAAAAAAAAAPAAoAAwAAAAAAAAAPAAsAAwAAAAAAAAAPAAwAAwAAAAAAAAAPAA0AAwAAAAAAAAAPAA4AAwAAAAAAAAAPAA8AAwAAAAAAAAAPABAAAwAAAAAAAAAQAAEAAwAAAAAAAAAQAAIAAwAAAAAAAAAQAAMAAwAAAAAAAAAQAAQAAwAAAAAAAAAQAAUAAwAAAAAAAAAQAAYAAwAAAAAAAAAQAAcAAwAAAAAAAAAQAAgAAwAAAAAAAAAQAAkAAwAAAAAAAAAQAAoAAwAAAAAAAAAQAAsAAwAAAAAAAAAQAAwAAwAAAAAAAAAQAA0AAwAAAAAAAAAQAA4AAwAAAAAAAAAQAA8AAwAAAAAAAAAQABAAAwAAAAAAAAAQAAAAAwAAAAAAAAAPAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAANAAAAAwAAAAAAAAAMAAAAAwAAAAAAAAALAAAAAwAAAAAAAAAKAAAAAwAAAAAAAAAJAAAAAwAAAAAAAAAIAAAAAwAAAAAAAAAHAAAAAwAAAAAAAAAGAAAAAwAAAAAAAAAFAAAAAwAAAAAAAAAEAAAAAwAAAAAAAAADAAAAAwAAAAAAAAACAAAAAwAAAAAAAAABAAAAAwAAAAAAAAARAAAAAwAAAAAAAAARAAEAAwAAAAAAAAARAAIAAwAAAAAAAAARAAMAAwAAAAAAAAARAAQAAwAAAAAAAAARAAUAAwAAAAAAAAARAAYAAwAAAAAAAAARAAcAAwAAAAAAAAARAAgAAwAAAAAAAAARAAkAAwAAAAAAAAARAAoAAwAAAAAAAAARAAsAAwAAAAAAAAARAAwAAwAAAAAAAAARAA0AAwAAAAAAAAARAA4AAwAAAAAAAAARAA8AAwAAAAAAAAARABAAAwAAAAAAAAARABEAAwAAAAAAAAAQABEAAwAAAAAAAAAPABEAAwAAAAAAAAAOABEAAwAAAAAAAAANABEAAwAAAAAAAAAMABEAAwAAAAAAAAALABEAAwAAAAAAAAAKABEAAwAAAAAAAAAJABEAAwAAAAAAAAAIABEAAwAAAAAAAAAHABEAAwAAAAAAAAAGABEAAwAAAAAAAAAFABEAAwAAAAAAAAAEABEAAwAAAAAAAAADABEAAwAAAAAAAAACABEAAwAAAAAAAAABABEAAwAAAAAAAAAAABEAAwAAAAAAAAAAABAAAwAAAAAAAAAAAA8AAwAAAAAAAAAAAA4AAwAAAAAAAAAAAA0AAwAAAAAAAAAAAAwAAwAAAAAAAAAAAAsAAwAAAAAAAAAAAAoAAwAAAAAAAAAAAAkAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAYAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAAAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_oiuna")
+
+[node name="Obstacles" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAYAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAkAAwAAAAAAAAAAAAoAAwAAAAAAAAAAAAsAAwAAAAAAAAAAAAwAAwAAAAAAAAAAAA0AAwAAAAAAAAAAAA4AAwAAAAAAAAAAAA8AAwAAAAAAAAAAABAAAwAAAAAAAAAAABEAAwAAAAAAAAABAAAAAwAAAAAAAAABABEAAwAAAAAAAAACAAAAAwAAAAAAAAACABEAAwAAAAAAAAADAAAAAwAAAAAAAAADABEAAwAAAAAAAAAEAAAAAwAAAAAAAAAEABEAAwAAAAAAAAAFAAAAAwAAAAAAAAAFABEAAwAAAAAAAAAGAAAAAwAAAAAAAAAGABEAAwAAAAAAAAAHAAAAAwAAAAAAAAAHABEAAwAAAAAAAAAIAAAAAwAAAAAAAAAIABEAAwAAAAAAAAAJAAAAAwAAAAAAAAAJABEAAwAAAAAAAAAKAAAAAwAAAAAAAAAKABEAAwAAAAAAAAALAAAAAwAAAAAAAAALABEAAwAAAAAAAAAMAAAAAwAAAAAAAAAMABEAAwAAAAAAAAANAAAAAwAAAAAAAAANABEAAwAAAAAAAAAOAAAAAwAAAAAAAAAOABEAAwAAAAAAAAAPAAAAAwAAAAAAAAAPABEAAwAAAAAAAAAQAAAAAwAAAAAAAAAQABEAAwAAAAAAAAARAAAAAwAAAAAAAAARABEAAwAAAAAAAAARAAEAAwAAAAAAAAARAAIAAwAAAAAAAAARAAMAAwAAAAAAAAARAAQAAwAAAAAAAAARAAUAAwAAAAAAAAARAAYAAwAAAAAAAAARAAcAAwAAAAAAAAARAAgAAwAAAAAAAAARAAkAAwAAAAAAAAARAAoAAwAAAAAAAAARAAsAAwAAAAAAAAARAAwAAwAAAAAAAAARAA0AAwAAAAAAAAARAA4AAwAAAAAAAAARAA8AAwAAAAAAAAARABAAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_g38d0")
+
+[node name="Player" parent="." node_paths=PackedStringArray("Map") instance=ExtResource("7_u8lkr")]
+position = Vector2(-281, 28)
+scale = Vector2(1, 1.00239)
+Map = NodePath("..")
+GridPosition = Vector2i(5, 2)
+Health = 60
+MaxHealth = 60
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 576)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="RootUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_g7770")
+metadata/_edit_use_anchors_ = true
+
+[node name="DebugLabel" type="Label" parent="UI/RootUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.152043
+anchor_top = 0.668403
+anchor_right = 0.554688
+anchor_bottom = 0.938368
+offset_left = 3.0
+offset_top = -1.0
+offset_bottom = 7.99998
+metadata/_edit_use_anchors_ = true
+
+[node name="LeftPanel" type="PanelContainer" parent="UI/RootUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_left = 0.256012
+offset_right = 256.256
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("10_ntk2j")
+
+[node name="LeftVBox" type="VBoxContainer" parent="UI/RootUI/LeftPanel"]
+layout_mode = 2
+
+[node name="FloorLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="RoundLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="HealthLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="DamageLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="EnemiesDefeatedLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="TotalDamageLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="BoonLabel" type="RichTextLabel" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="AbilityHeaderLabel" type="Label" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="AbilityButtonsVbox" type="VBoxContainer" parent="UI/RootUI/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="AbilityButton1" type="Button" parent="UI/RootUI/LeftPanel/LeftVBox/AbilityButtonsVbox"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="AbilityButton2" type="Button" parent="UI/RootUI/LeftPanel/LeftVBox/AbilityButtonsVbox"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="AbilityButton3" type="Button" parent="UI/RootUI/LeftPanel/LeftVBox/AbilityButtonsVbox"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="RightPanel" type="PanelContainer" parent="UI/RootUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+grow_horizontal = 0
+theme_override_styles/panel = ExtResource("10_ntk2j")
+
+[node name="RightVBox" type="VBoxContainer" parent="UI/RootUI/RightPanel"]
+layout_mode = 2
+
+[node name="LogRichTextLabel" type="RichTextLabel" parent="UI/RootUI/RightPanel/RightVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = false
+scroll_following = true
+vertical_alignment = 2
+
+[node name="StartCell" type="TileMapLayer" parent="."]
+visible = false
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_da165")
+
+[node name="SfxPlayerAttack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_dej8i")
+
+[node name="SfxEnemyAttack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_wfjmd")
+
+[node name="SfxEnemyDeath" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_2s00p")
+
+[node name="SfxFloorClear" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_e2xnb")
+
+[node name="SfxEnemyHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_w1ddf")
+
+[node name="SfxPlayerHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_r57gt")
+volume_db = -10.4
+
+[node name="Boss" parent="." node_paths=PackedStringArray("Map") groups=["Enemies"] instance=ExtResource("19_u8lkr")]
+position = Vector2(-363, 58)
+Map = NodePath("..")
+GridPosition = Vector2i(9, 9)
+
+[node name="Boss2" parent="." node_paths=PackedStringArray("Map") groups=["Enemies"] instance=ExtResource("19_u8lkr")]
+position = Vector2(-385, 155)
+Map = NodePath("..")

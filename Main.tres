@@ -1,0 +1,14 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://bk7wo5crmk817"]
+
+[ext_resource type="FontFile" uid="uid://8cr2pt4g2dwt" path="res://Fonts/PixelifySans-Bold.ttf" id="1_eagnq"]
+[ext_resource type="FontFile" uid="uid://b4qcwrbxv7l6w" path="res://Fonts/PixelifySans-SemiBold.ttf" id="2_uty8x"]
+[ext_resource type="StyleBox" uid="uid://g2bsejvapckq" path="res://Main_style_box.tres" id="3_eagnq"]
+
+[resource]
+Button/fonts/font = ExtResource("1_eagnq")
+Label/colors/font_color = Color(0.683077, 0.683077, 0.683077, 1)
+Label/constants/outline_size = 2
+Label/font_sizes/font_size = 22
+Label/fonts/font = ExtResource("2_uty8x")
+PanelContainer/styles/panel = ExtResource("3_eagnq")
+RichTextLabel/constants/line_separation = 2

@@ -1,0 +1,137 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxu3eomc7t1mv"]
+
+[ext_resource type="Script" uid="uid://b4atwo43wgl5p" path="res://RewardScene.cs" id="1_lby3r"]
+[ext_resource type="Theme" uid="uid://blt1hdu7tuoi5" path="res://Reward.tres" id="2_r2j8m"]
+
+[node name="StartRootNode" type="Node2D"]
+script = ExtResource("1_lby3r")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="RootUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_r2j8m")
+
+[node name="ColorRect" type="ColorRect" parent="UI/RootUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="UI/RootUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 60
+
+[node name="MainVBox" type="VBoxContainer" parent="UI/RootUI/MainMargin"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Floor Cleared!"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Select a Reward"
+horizontal_alignment = 1
+
+[node name="RewardRow" type="HBoxContainer" parent="UI/RootUI/MainMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="RewardCard1" type="PanelContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardVBox" type="VBoxContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard1"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard1/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "NameLabel"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard1/CardVBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "DescriptionLabel"
+autowrap_mode = 2
+
+[node name="ChooseButton" type="Button" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard1/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Choose"
+
+[node name="RewardCard2" type="PanelContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardVBox" type="VBoxContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard2"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard2/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "NameLabel"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard2/CardVBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "DescriptionLabel"
+autowrap_mode = 2
+
+[node name="ChooseButton" type="Button" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard2/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Choose"
+
+[node name="RewardCard3" type="PanelContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardVBox" type="VBoxContainer" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard3"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard3/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "NameLabel"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard3/CardVBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "DescriptionLabel"
+autowrap_mode = 2
+
+[node name="ChooseButton" type="Button" parent="UI/RootUI/MainMargin/MainVBox/RewardRow/RewardCard3/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Choose"
